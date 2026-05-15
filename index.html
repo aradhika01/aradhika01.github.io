@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aradhika Bagchi — Academic Homepage</title>
+  <meta name="description" content="Academic homepage of Aradhika Bagchi, PhD student in Informatics at the University of Edinburgh." />
+
+  <!-- Fonts: pairing a refined serif for headings with a clean sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ---------- Design tokens ---------- */
+    :root {
+      --ink: #1a1a1a;
+      --ink-soft: #4a4a48;
+      --ink-faint: #8a8a85;
+      --paper: #fbfaf6;        /* warm off-white */
+      --rule: #e6e3d8;
+      --accent: #a04a1f;       /* burnt orange, warm and grounded */
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --max: 760px;
+    }
+
+    /* ---------- Reset ---------- */
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+
+    /* ---------- Layout ---------- */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ---------- Top nav ---------- */
+    nav.top {
+      position: sticky;
+      top: 0;
+      background: rgba(251, 250, 246, 0.92);
+      backdrop-filter: saturate(140%) blur(8px);
+      -webkit-backdrop-filter: saturate(140%) blur(8px);
+      border-bottom: 1px solid var(--rule);
+      z-index: 10;
+    }
+    nav.top .wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    nav.top .name {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+    }
+    nav.top ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    nav.top a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+    nav.top a:hover { color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    header.hero {
+      padding: 4rem 0 3.5rem;
+    }
+    header.hero .hero-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+    header.hero .portrait {
+      width: 240px;
+      height: 320px;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 3px;
+      filter: saturate(0.92) contrast(1.02);
+      background: var(--rule);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -8px rgba(60,40,20,0.12);
+    }
+    header.hero .eyebrow {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 0 0 1.25rem;
+    }
+    header.hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.8vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin: 0 0 1.25rem;
+    }
+    header.hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 0.55em;
+      font-weight: 400;
+      letter-spacing: 0.005em;
+      display: block;
+      margin-top: 0.4em;
+    }
+    header.hero .lede {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 38em;
+      margin: 0;
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    section h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.6rem;
+      letter-spacing: -0.005em;
+      margin: 0 0 1.5rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    section h2::before {
+      content: counter(section, decimal-leading-zero);
+      counter-increment: section;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      font-weight: 500;
+    }
+    body { counter-reset: section; }
+
+    section p { margin: 0 0 1rem; }
+    section p:last-child { margin-bottom: 0; }
+
+    /* ---------- Publications list ---------- */
+    .pubs {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .pubs li {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pubs li:last-child { border-bottom: none; }
+    .pubs .title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0 0 0.25rem;
+    }
+    .pubs .authors {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      margin: 0 0 0.25rem;
+    }
+    .pubs .authors strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .pubs .venue {
+      color: var(--ink-faint);
+      font-size: 0.88rem;
+      font-style: italic;
+      margin: 0 0 0.4rem;
+    }
+    .pubs .links {
+      display: flex;
+      gap: 0.85rem;
+      font-size: 0.85rem;
+    }
+    .pubs .links a {
+      text-decoration: none;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+    }
+    .pubs .links a:hover { border-bottom-color: var(--accent); }
+
+    /* ---------- Teaching list ---------- */
+    .teach {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .teach li {
+      display: grid;
+      grid-template-columns: 7em 1fr;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .teach li:last-child { border-bottom: none; }
+    .teach .term {
+      color: var(--ink-faint);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .teach .course {
+      font-size: 0.98rem;
+    }
+    .teach .course .code {
+      font-family: var(--serif);
+      font-weight: 500;
+      margin-right: 0.4em;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 6em 1fr;
+      gap: 0.55rem 1.5rem;
+      font-size: 0.98rem;
+    }
+    .contact-grid dt {
+      color: var(--ink-faint);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-top: 0.15rem;
+    }
+    .contact-grid dd { margin: 0; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 3rem 0 4rem;
+      border-top: 1px solid var(--rule);
+      color: var(--ink-faint);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 640px) {
+      header.hero { padding: 3rem 0 2.5rem; }
+      header.hero .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        justify-items: start;
+      }
+      header.hero .portrait {
+        width: 180px;
+        height: 240px;
+      }
+      section { padding: 2.5rem 0; }
+      .teach li { grid-template-columns: 1fr; gap: 0.1rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 0.1rem 0; }
+      .contact-grid dd { margin-bottom: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top">
+    <div class="wrap">
+      <span class="name">Aradhika Bagchi</span>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <img class="portrait" src="portrait.jpg" alt="Portrait of Aradhika Bagchi" />
+        <div>
+          <p class="eyebrow">School of Informatics · University of Edinburgh</p>
+          <h1>Aradhika Bagchi<br /><em>privacy-preserving machine learning systems</em></h1>
+          <p class="lede">
+            PhD student in the UKRI Centre for Doctoral Training in Machine
+            Learning Systems
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>
+        Hello! I'm a first-year PhD student at the University of Edinburgh, working with Professor Tariq Elahi.
+        My research sits at the intersection of
+        machine learning and privacy: how to build systems that learn useful
+        things from data without leaking what they shouldn't.
+      </p>
+      <p>
+        Before Edinburgh, I completed my MS in Computer Science at Columbia
+        University, advised by Professor Steven
+        M. Bellovin, with a focus on differential privacy. I read for my BSc
+        in Computer Science at Cardiff University, where I graduated with
+        First Class Honours.
+      </p>
+    </div>
+  </section>
+
+
+  <section id="cv">
+    <div class="wrap">
+      <h2>Curriculum Vitae</h2>
+      <p>
+        A current PDF of my CV is available <a href="cv.pdf">here</a>. In brief:
+      </p>
+      <ul class="teach" style="margin-top: 1rem;">
+        <li>
+          <span class="term">2025 —</span>
+          <span class="course">PhD in Informatics, University of Edinburgh (UKRI CDT in Machine Learning Systems)</span>
+        </li>
+        <li>
+          <span class="term">2022 — 2024</span>
+          <span class="course">MS in Computer Science (Advanced Research Track), Columbia University</span>
+        </li>
+        <li>
+          <span class="term">2018 — 2021</span>
+          <span class="course">BSc in Computer Science, First Class Honours, Cardiff University</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <div class="wrap">
+      <h2>Teaching</h2>
+      <ul class="teach">
+        <li>
+          <span class="term">2025 — Autumn</span>
+          <span class="course"><span class="code">INFR</span> Computer Security · Exam Grader · University of Edinburgh</span>
+        </li>
+        <li>
+          <span class="term">2023 — Autumn</span>
+          <span class="course"><span class="code">COMS E6998</span> Fundamentals of Speech Recognition · TA II · Columbia University</span>
+        </li>
+        <li>
+          <span class="term">2022 — Autumn</span>
+          <span class="course"><span class="code">COMS 4419</span> Internet Technology, Economics and Public Policy · TA · Columbia University</span>
+        </li>
+        <li>
+          <span class="term">2020 — Autumn</span>
+          <span class="course"><span class="code">CM1103 / CM1208</span> Problem Solving with Python; Mathematics for Computer Science · TA · Cardiff University</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <dl class="contact-grid">
+        <dt>Email</dt>
+        <dd><a href="mailto:A.D.Bagchi@sms.ed.ac.uk">A.D.Bagchi@sms.ed.ac.uk</a></dd>
+
+        <dt>Office</dt>
+        <dd>School of Informatics, University of Edinburgh</dd>
+
+        <dt>Elsewhere</dt>
+        <dd>
+          <a href="https://linkedin.com/in/aradhika-bagchi">LinkedIn</a>
+        </dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      © Aradhika Bagchi, 2026. Built with HTML and whimsy.
+    </div>
+  </footer>
+
+</body>
+</html>
